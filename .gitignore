@@ -1,0 +1,10 @@
+CODE/venv/
+**/__pycache__/
+*.pyc
+.vscode/
+DOCUMENT/
+EXECUTION VIDEO/
+PPT/
+SCREENS/
+CODE/static/courese videos/*.mkv
+CODE/static/courese videos/*

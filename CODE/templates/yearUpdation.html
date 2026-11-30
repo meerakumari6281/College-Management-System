@@ -1,0 +1,178 @@
+{% extends 'home.html' %}
+{% load static %}
+
+
+
+{% block title %}
+<style>
+    .update-academic-year {
+        background-color: #3b5a79;
+        min-height: 100vh;
+        padding-top: 50px;
+        display: flex;
+        justify-content: center;
+        align-items: start;
+    }
+    .update-form-card {
+        max-width: 600px;
+        width: 100%;
+        border: none;
+        border-radius: 15px;
+        box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        background-color: rgba(255,255,255,0.97);
+        padding: 2.5rem;
+        transition: transform 0.3s ease;
+    }
+    .update-form-card:hover {
+        transform: translateY(-5px);
+    }
+    h2 {
+        color: #1a3c5e;
+        font-weight: 700;
+        letter-spacing: 1px;
+    }
+    .form-label {
+        font-weight: 600;
+        color: #2c3e50;
+    }
+    .form-control, .form-select {
+        border-radius: 8px;
+        border: 1px solid #ced4da;
+        padding: 10px;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .form-control:focus, .form-select:focus {
+        border-color: #007bff;
+        box-shadow: 0 0 8px rgba(0,123,255,0.3);
+        outline: none;
+    }
+    .form-select {
+        width: 100%;
+        cursor: pointer;
+    }
+    .btn-primary {
+        background-color: #007bff;
+        border: none;
+        border-radius: 8px;
+        padding: 12px;
+        font-weight: 600;
+        transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+    .btn-primary:hover {
+        background-color: #0056b3;
+        transform: scale(1.05);
+    }
+    .d-grid {
+        margin-top: 1.5rem;
+    }
+    /* Student View Section */
+    .student-view {
+        margin-top: 2rem;
+        padding: 2rem;
+        background-color: rgba(255,255,255,0.95);
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    .student-view h3 {
+        color: #1a3c5e;
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+    }
+    .student-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+    .student-table th, .student-table td {
+        padding: 12px;
+        text-align: left;
+        border-bottom: 1px solid #dee2e6;
+    }
+    .student-table th {
+        background-color: #f1f4f8;
+        color: #2c3e50;
+        font-weight: 600;
+    }
+    .student-table tr:hover {
+        background-color: #f8f9fa;
+    }
+    .no-students {
+        color: #6c757d;
+        font-style: italic;
+    }
+</style>
+
+<div class="update-academic-year">
+    <div class="update-form-card">
+        <h2 class="text-center mb-4">Academic Year Update</h2>
+        <form method="POST">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label for="currentYear" class="form-label">Current Academic Year</label>
+                <input type="text" class="form-control" name="current_year" id="currentYear" placeholder="e.g., 2024-2025" required>
+            </div>
+            <div class="form-group full-width mb-3">
+                <label for="department" class="form-label">Department</label>
+                <select name="department" id="department" class="form-select" required>
+                    <option value="" disabled selected>Select Department</option>
+                    <option value="cse">Computer Science and Engineering (CSE)</option>
+                    <option value="civil">Civil Engineering</option>
+                    <option value="mech">Mechanical Engineering</option>
+                    <option value="eee">Electrical and Electronics Engineering (EEE)</option>
+                </select>
+            </div>
+            <div class="form-group full-width mb-3">
+                <label for="semester" class="form-label">Semester</label>
+                <select name="semester" id="semester" class="form-select" required>
+                    <option value="" disabled selected>Select Semester</option>
+                    <option value="1">Semester 1</option>
+                    <option value="2">Semester 2</option>
+                    <option value="3">Semester 3</option>
+                    <option value="4">Semester 4</option>
+                    <option value="5">Semester 5</option>
+                    <option value="6">Semester 6</option>
+                    <option value="7">Semester 7</option>
+                    <option value="8">Semester 8</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label for="newYear" class="form-label">New Academic Year</label>
+                <input type="text" class="form-control" name="new_year" id="newYear" placeholder="e.g., 2025-2026" required>
+            </div>
+            <div class="d-grid">
+                <button type="submit" class="btn btn-primary">Update Academic Year</button>
+            </div>
+        </form>
+
+        <!-- Student View Section -->
+        <div class="student-view">
+            <h3>Students in {{ selected_department|default:"Selected Department" }}</h3>
+            {% if students %}
+                <table class="student-table">
+                    <thead>
+                        <tr>
+                            <th>Student ID</th>
+                            <th>Name</th>
+                            <th>Academic Year</th>
+                            <th>Department</th>
+                            <th>Semester</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for student in students %}
+                            <tr>
+                                <td>{{ student.id }}</td>
+                                <td>{{ student.firstname }}</td>
+                                <td>{{ student.year }}</td>
+                                <td>{{ student.dept }}</td>
+                                <td>{{ student.sem }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p class="no-students">No students found for the selected department.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
